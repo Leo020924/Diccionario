@@ -284,4 +284,35 @@ class Diccionario
         }
         return $xml->asXML($ruta);
     }
+
+
+    public function editarMetadatos($ruta, $d)
+    {
+        $xml = simplexml_load_file($ruta);
+        if (!$xml) return false;
+
+        if (!isset($xml->metadata)) {
+            $xml->addChild('metadata');
+        }
+
+        $campos = [
+            'titulo',
+            'ultimaFechaActualizacion',
+            'version',
+            'abstracto',
+            'licenciaUso',
+            'formaDeCitar',
+            'anexo1',
+            'anexo2',
+            'anexo3',
+        ];
+
+        foreach ($campos as $campo) {
+            if (isset($d[$campo])) {
+                $xml->metadata->$campo = trim($d[$campo]);
+            }
+        }
+
+        return $xml->asXML($ruta);
+    }
 }
